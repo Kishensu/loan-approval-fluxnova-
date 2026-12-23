@@ -28,6 +28,9 @@ export default function HubLayout() {
           >
             Learn FluxNova
           </NavLink>
+          <a href="/learn/fluxnova/" className="hub-nav-link">
+            Fluxnova course
+          </a>
           <a href="/hub#about" className="hub-nav-link">
             About
           </a>

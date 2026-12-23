@@ -1,0 +1,14 @@
+# Headers for the static Fluxnova course page.
+# The course loads Google Fonts and bpmn-js from cdn.jsdelivr.net,
+# so those origins must be allowed if a CSP is in force.
+[[headers]]
+  for = "/learn/fluxnova/*"
+  [headers.values]
+    Content-Security-Policy = """
+      default-src 'self';
+      script-src 'self' 'unsafe-inline' 'unsafe-eval' cdn.jsdelivr.net;
+      style-src 'self' 'unsafe-inline' fonts.googleapis.com;
+      font-src 'self' fonts.gstatic.com;
+      img-src 'self' data:;
+      connect-src 'self';
+    """
