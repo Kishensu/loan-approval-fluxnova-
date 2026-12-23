@@ -8,7 +8,7 @@
       default-src 'self';
       script-src 'self' 'unsafe-inline' 'unsafe-eval' cdn.jsdelivr.net;
       style-src 'self' 'unsafe-inline' fonts.googleapis.com cdn.jsdelivr.net;
-      font-src 'self' fonts.gstatic.com cdn.jsdelivr.net;
+      font-src 'self' fonts.gstatic.com cdn.jsdelivr.net data:;
       img-src 'self' data:;
       connect-src 'self';
     """
