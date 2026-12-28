@@ -1,0 +1,55 @@
+WEBVTT
+
+00:00:00.450 --> 00:00:09.802
+Good models fail when people can't find their work, or don't understand the form. This lesson is about the ten minutes a day when your colleagues actually meet Fluxnova.
+
+00:00:11.550 --> 00:00:19.782
+Here's a day in Tasklist. First, open a filter. A filter is a saved search for tasks, like my group's unclaimed tasks.
+
+00:00:20.332 --> 00:00:25.365
+Pick a task, and claim it, so it's yours. You can't fill in the form until you do.
+
+00:00:25.915 --> 00:00:33.881
+Work the form. Add a comment if someone else will need context later. Set a follow-up date if you have to wait, and keep an eye on the due date.
+
+00:00:34.431 --> 00:00:38.605
+Then complete it. The task leaves your list, and the token moves on to the next step.
+
+00:00:40.350 --> 00:00:49.337
+In the model, there are three ways to say who gets a task. An assignee is one named person. Candidate users are a list of people, and any of them may claim it.
+
+00:00:49.887 --> 00:00:57.323
+Candidate groups means anyone in the group may claim it. That's usually the best choice, because work keeps moving when someone is away.
+
+00:00:59.083 --> 00:01:08.372
+Two dates are easy to mix up. The due date is when the work should be finished. The follow-up date is when you want to see the task again, for example after the client replies.
+
+00:01:08.922 --> 00:01:17.386
+Neither of them moves the token. An overdue task just sits there, overdue. If something must happen automatically, it needs a timer in the model.
+
+00:01:19.150 --> 00:01:32.079
+There are four kinds of form. A Fluxnova form is built by dragging fields in the Modeler. It suits simple to medium forms. A generated form is defined right on the task, and is handy for quick practice.
+
+00:01:32.629 --> 00:01:41.342
+An embedded form gives a developer full control, inside Tasklist. And an external form means the work happens in another application altogether.
+
+00:01:43.083 --> 00:01:55.356
+Design forms for clean data. Ask only for what a later step will use, and use lists or checkboxes where you can. Give each field a key that matches the variable name exactly, because the key becomes the variable.
+
+00:01:55.906 --> 00:02:08.863
+And remember, forms don't protect data. A hidden field is only hidden on the screen. Someone with access to the A P I can still send any value, so real checks belong in the process, or the system behind it.
+
+00:02:10.617 --> 00:02:11.673
+In Tasklist.
+
+00:02:14.517 --> 00:02:16.665
+A group task must be claimed first.
+
+00:02:18.717 --> 00:02:21.317
+Tasks should usually go to a candidate group.
+
+00:02:22.917 --> 00:02:26.615
+If you need to wait, set a follow-up date. It doesn't move the token.
+
+00:02:27.165 --> 00:02:32.059
+And a form field's key is exactly the variable name. Next up: Control Center.

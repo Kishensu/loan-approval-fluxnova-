@@ -1,0 +1,46 @@
+WEBVTT
+
+00:00:00.450 --> 00:00:10.412
+Your drawing is approved. To run it, each shape needs a few settings behind it. The Modeler is where analysts and developers meet, and where small gaps cause long delays.
+
+00:00:12.150 --> 00:00:16.336
+The Modeler has three areas. The palette on the left holds the shapes you can draw.
+
+00:00:16.886 --> 00:00:19.672
+The canvas in the middle is where you draw and connect them.
+
+00:00:21.086 --> 00:00:29.724
+And the properties panel on the right shows the settings for whatever you've selected. If you can't find a setting, check what's selected. The panel changes with every click.
+
+00:00:31.483 --> 00:00:38.931
+Click on the empty canvas, and the panel shows the process itself. Every process needs an I D that won't change, and a readable name.
+
+00:00:39.481 --> 00:00:48.497
+It also needs the executable box ticked, or it won't run. And a history time to live, which says how many days to keep its history before cleaning up.
+
+00:00:50.250 --> 00:01:06.070
+Each shape needs its own settings. A user task needs who gets it, and which form. A business rule task needs the decision I D, a result variable, and a result mapping. A service task needs how it runs, for example external, with a topic.
+
+00:01:06.620 --> 00:01:18.439
+A split needs a condition on each arrow, or a default. A timer needs a date, a duration, or a cycle. And a call activity needs the I D of the called process, and the data to pass.
+
+00:01:20.183 --> 00:01:37.216
+Four habits save a lot of time. If your team has published element templates, ready-made task types like send secure message, use them in place of a blank service task. And give important shapes readable I Ds before the first deployment, because I Ds show up in logs and history.
+
+00:01:37.766 --> 00:01:53.191
+Never change a process I D by accident. Versions are counted per I D, so a new I D means a brand-new process. And keep your models under version control, because they're just text. The Modeler converts Camunda 7 files, but not Camunda 8 files.
+
+00:01:54.950 --> 00:01:57.005
+In the Modeler, remember four things.
+
+00:01:58.850 --> 00:02:01.213
+Can't find a setting? Check what's selected.
+
+00:02:03.050 --> 00:02:08.727
+Every process needs an I D, a name, the executable box, and a history time to live.
+
+00:02:09.277 --> 00:02:13.016
+If a ready-made task type exists, use the element template.
+
+00:02:13.566 --> 00:02:19.412
+And before the first deployment, give shapes readable I Ds. Next up: what's behind every shape.

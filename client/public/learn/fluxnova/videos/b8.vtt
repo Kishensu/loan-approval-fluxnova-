@@ -1,0 +1,70 @@
+WEBVTT
+
+00:00:00.450 --> 00:00:12.746
+Two payments failed this morning. One failed because the network dropped. The other, because the receiving account is closed. They look alike on a dashboard, but they need completely different answers. Let's see why.
+
+00:00:14.483 --> 00:00:22.321
+A business error is a real answer from the business. The account is closed. Trying again won't help, so draw it, with its own route.
+
+00:00:22.871 --> 00:00:32.149
+A technical failure is different. The network is down. Trying again may well work. Don't draw it. The engine handles it with retries and incidents.
+
+00:00:32.699 --> 00:00:40.304
+So ask one question about every failure: would trying again help? If yes, it's technical. If no, it's a business error.
+
+00:00:42.050 --> 00:00:47.315
+Here, a worker program calls the bank to send the payment. The token waits in the task.
+
+00:00:47.865 --> 00:00:58.780
+The bank answers: account closed. The worker reports a BPMN error, with the code account closed. The boundary event with the same code catches it, and the token follows the drawn route.
+
+00:00:59.330 --> 00:01:07.260
+A catch with a code catches only that error. A catch with no code catches every business error. That's tidy, but it hides what went wrong.
+
+00:01:07.810 --> 00:01:18.202
+Error codes are shared between the model and the developer's code. One spelling difference, and the catch never fires. So keep a short table of codes, their meanings, and their owners.
+
+00:01:19.950 --> 00:01:27.869
+Technical failures aren't drawn at all. Instead, the step has a retry setting. Here, three tries, five minutes apart.
+
+00:01:28.419 --> 00:01:34.927
+The network is down. The first try fails. Five minutes later, the engine tries again. And again.
+
+00:01:35.477 --> 00:01:45.613
+When the tries run out, the engine raises an incident. The token stops where it is, and the incident shows up in Control Center. Someone fixes the cause, and retries.
+
+00:01:46.163 --> 00:01:58.129
+Remember, an external worker can report either kind. A failure leads to a retry. A BPMN error follows your drawn route. Write down which is which, in the requirements, so the developer knows.
+
+00:01:59.883 --> 00:02:05.567
+Errors travel upwards. Here, the error is thrown by an error end event, inside the inner box.
+
+00:02:06.117 --> 00:02:16.840
+The engine looks for a matching catch on that box. There isn't one, so it looks at the box around it, and so on, upwards. The first matching catch wins. Here, it's on the outer box.
+
+00:02:17.390 --> 00:02:29.842
+And if nobody catches it? By default, Fluxnova writes a log entry, and ends that path. No red marker appears in Control Center. Work can vanish quietly, so check that every error you throw has a catch.
+
+00:02:31.583 --> 00:02:39.537
+Three similar-looking events, three different jobs. An error stops the step. It's a business problem, and the work can't continue as planned.
+
+00:02:40.087 --> 00:02:46.310
+An escalation flags something up the chain, like an unusually large amount, while the work carries on.
+
+00:02:46.860 --> 00:02:59.011
+And compensation undoes work that already finished. It doesn't rewind time. It runs an undo step, like cancel booking, for each finished task, starting with the most recent. Each undo step has to be designed.
+
+00:03:00.750 --> 00:03:02.817
+To choose the right answer to a failure:
+
+00:03:04.650 --> 00:03:09.063
+Would trying again help? It's technical. Use retries, and then an incident.
+
+00:03:09.613 --> 00:03:13.700
+Trying again won't help? It's a business error. Draw it, with a code.
+
+00:03:14.250 --> 00:03:17.995
+Need to flag something, but keep working? Use an escalation.
+
+00:03:18.545 --> 00:03:24.762
+And if finished work must be reversed, use compensation, newest first. Next up: the full symbol set.

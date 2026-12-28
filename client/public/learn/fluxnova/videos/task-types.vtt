@@ -1,0 +1,97 @@
+WEBVTT
+
+00:00:00.450 --> 00:00:10.795
+Every box in a process is a step. The little icon in its corner tells Fluxnova who does the work, and whether the engine has to wait. Let's follow the token through each kind of box.
+
+00:00:12.183 --> 00:00:18.505
+Let's start with a plain box, with no icon. That's fine in a sketch, but the engine has no instructions for it.
+
+00:00:19.075 --> 00:00:25.676
+So the token passes straight through. If a deployed process seems to skip a step, check the icon first.
+
+00:00:27.083 --> 00:00:32.105
+A user task is work for a person. When the token arrives, it stops, and waits.
+
+00:00:32.675 --> 00:00:38.556
+The task appears in the task list. Someone claims it, fills in the form, and completes it.
+
+00:00:39.126 --> 00:00:49.337
+Only then does the token move on, and Fluxnova records who did the work, and when. In the properties panel, you set the assignee or candidate groups, a due date, and the form.
+
+00:00:50.750 --> 00:00:56.410
+A service task is work for a system. In Fluxnova, it's usually an external task.
+
+00:00:56.980 --> 00:01:08.074
+The engine posts a job under a topic name, like check balance. A separate worker program fetches the job, locks it, and does the work, such as calling the core banking system.
+
+00:01:08.644 --> 00:01:17.404
+When it's done, the worker reports back with its results, and the token moves on. In the panel, set the implementation to external, and give it a topic.
+
+00:01:18.817 --> 00:01:22.834
+A script task runs a short script, inside the engine itself.
+
+00:01:23.404 --> 00:01:28.820
+It's written in JavaScript or Groovy. It runs at once, so the token never waits here.
+
+00:01:29.390 --> 00:01:36.339
+Keep scripts small, for maths and tidying data. If you need to call another system, use a service task instead.
+
+00:01:37.750 --> 00:01:41.825
+A business rule task asks a DMN decision table for an answer.
+
+00:01:42.395 --> 00:01:49.490
+The table checks its rows from the top. With the hit policy first, the first matching row wins. Here, that's senior review.
+
+00:01:50.060 --> 00:01:57.612
+The answer lands in a result variable. And because the rules live in the table, the business can change them without redrawing the process.
+
+00:01:59.017 --> 00:02:04.828
+A send task sends a message out. An email, an event, or a note to another system.
+
+00:02:05.398 --> 00:02:16.602
+Behind the scenes, it works exactly like a service task. It needs an implementation: an external topic, a Java class, an expression, or a connector. Without one, nothing is sent.
+
+00:02:18.017 --> 00:02:22.191
+A receive task waits for a message from outside. The token stops here.
+
+00:02:22.761 --> 00:02:28.763
+Another system calls the Fluxnova REST API, with the message name, and the request's business key.
+
+00:02:29.333 --> 00:02:33.559
+Fluxnova matches the message to the waiting request, and the token moves on.
+
+00:02:34.950 --> 00:02:40.116
+A manual task is work done away from any system, like filing a paper form.
+
+00:02:40.686 --> 00:02:46.219
+The engine doesn't wait, and records nothing. The icon is just a note for people reading the diagram.
+
+00:02:46.789 --> 00:02:50.051
+If you need proof that it happened, use a user task instead.
+
+00:02:51.450 --> 00:02:58.411
+Three small lines on a task mean: run it once for each item in a list. Vertical lines run them all at the same time.
+
+00:02:58.981 --> 00:03:04.292
+Horizontal lines run them one after another. Either way, the token moves on when they're all done.
+
+00:03:04.862 --> 00:03:10.186
+The loop arrow is draw only. Fluxnova won't run it, so use the three lines instead.
+
+00:03:11.783 --> 00:03:14.535
+To choose a task type, ask three questions.
+
+00:03:15.105 --> 00:03:18.780
+Does a person do it, and must it be recorded? Use a user task.
+
+00:03:19.350 --> 00:03:24.668
+Does a system do it? Use a service task. Or a send task, if all it does is send.
+
+00:03:25.238 --> 00:03:29.296
+Is it a judgement that follows written rules? Use a business rule task.
+
+00:03:29.866 --> 00:03:36.983
+And remember where the token waits: at user tasks, receive tasks, and external service tasks, until the worker reports back.
+
+00:03:37.553 --> 00:03:40.641
+Now, practise choosing task types in the course.

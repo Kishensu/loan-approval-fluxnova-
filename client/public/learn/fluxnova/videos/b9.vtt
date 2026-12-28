@@ -1,0 +1,64 @@
+WEBVTT
+
+00:00:00.450 --> 00:00:13.042
+A colleague hands you a poster with more than a hundred BPMN symbols on it. Fluxnova runs most of them. A few are only there for readers, and a few won't run at all. An expert knows which is which, before they draw.
+
+00:00:14.783 --> 00:00:23.515
+Every symbol falls into one of three groups. Most of them run. The engine acts on them: tasks, gateways, events, and subprocesses.
+
+00:00:24.065 --> 00:00:30.138
+Some are draw only. The Modeler draws them, and the engine ignores them. They're fine for explaining a process.
+
+00:00:30.688 --> 00:00:37.805
+And a few must be avoided. BPMN has them, but Fluxnova won't run them. Each one has a supported alternative.
+
+00:00:39.550 --> 00:00:51.126
+Here's the whole avoid list. The complex gateway: use exclusive, inclusive, or parallel gateways instead. An event-based gateway that starts a process: use message or timer start events.
+
+00:00:51.676 --> 00:01:00.877
+A receive task that starts a process: use a message start event. And the standard loop marker: use multi-instance, or draw a loop back through a gateway.
+
+00:01:01.427 --> 00:01:09.758
+The multiple and parallel multiple events: use one event for each trigger. And process data inputs and outputs: use process variables.
+
+00:01:11.517 --> 00:01:23.261
+Draw only doesn't mean useless. Data objects and data stores show readers what each step reads or writes. At run time they do nothing. Real data lives in process variables.
+
+00:01:23.811 --> 00:01:32.165
+Annotations add a note, and groups draw a box around related steps. They make a model easier to review, and the engine simply ignores them.
+
+00:01:33.917 --> 00:01:43.774
+Three gateway traps catch even experienced modelers. Deadlock: an exclusive split sends one token, but a parallel join waits for two. It waits forever.
+
+00:01:44.324 --> 00:01:54.002
+Multimerge: a parallel split sends two tokens, and an exclusive merge lets each one through. So the next step runs twice, and the client gets two letters.
+
+00:01:54.552 --> 00:02:07.219
+Livelock: a parallel split inside a loop adds a new token on every pass. Tokens pile up at the join, and the loop never settles. The rule that prevents all three: join with the same kind of diamond you split with.
+
+00:02:08.983 --> 00:02:20.658
+Four habits of experts. Use link events to tidy big diagrams. A throwing link jumps to the catching link with the same name, on the same process level. They're not a way to jump between processes.
+
+00:02:21.208 --> 00:02:30.444
+The Modeler happily draws a complex gateway, because it's valid BPMN. So check the problems panel before you deploy, and replace anything on the avoid list.
+
+00:02:30.994 --> 00:02:38.408
+A conditional arrow straight out of a task is legal, but readers miss it. Prefer a gateway, which puts the question where people look for it.
+
+00:02:38.958 --> 00:02:45.477
+And remember that terminate is strong. It stops every token in its scope, including work still running on other paths.
+
+00:02:47.217 --> 00:02:49.132
+Before you draw, sort every symbol.
+
+00:02:51.117 --> 00:02:53.480
+Does the engine act on it? Then it runs.
+
+00:02:55.317 --> 00:03:00.965
+Is it only for readers? Then it's draw only, like data objects, notes, and groups.
+
+00:03:01.515 --> 00:03:05.492
+Is it on the avoid list? Draw the supported alternative instead.
+
+00:03:06.042 --> 00:03:13.438
+And before you deploy, check the problems panel. That's the BPMN section done. Next up: decisions, with D M N.

@@ -10,5 +10,17 @@
       style-src 'self' 'unsafe-inline' fonts.googleapis.com cdn.jsdelivr.net;
       font-src 'self' fonts.gstatic.com cdn.jsdelivr.net data:;
       img-src 'self' data:;
+      media-src 'self';
       connect-src 'self';
     """
+
+# Explicit MIME types for video and subtitle files
+[[headers]]
+  for = "/learn/fluxnova/videos/*.mp4"
+  [headers.values]
+    Content-Type = "video/mp4"
+
+[[headers]]
+  for = "/learn/fluxnova/videos/*.vtt"
+  [headers.values]
+    Content-Type = "text/vtt; charset=utf-8"

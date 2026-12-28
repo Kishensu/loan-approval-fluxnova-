@@ -1,0 +1,52 @@
+WEBVTT
+
+00:00:00.450 --> 00:00:11.881
+The client's name arrives from an old form with stray spaces around it. Before the review form shows it, it needs tidying. A worker would be overkill. This is exactly what script tasks are for.
+
+00:00:13.617 --> 00:00:24.542
+Three settings make a script task. The format names the language: javascript, or groovy. The type says where the script lives: inline, in the model, or in an external resource file.
+
+00:00:25.092 --> 00:00:32.605
+The result variable is optional. It stores the last value the script produced. The script runs at once, and the token moves straight on.
+
+00:00:34.350 --> 00:00:41.520
+Inside a script, you read process variables by name. Client name, dot trim, removes the spaces at each end.
+
+00:00:42.070 --> 00:00:48.153
+To save a value back to the process, call execution dot set variable, with the name and the value.
+
+00:00:48.703 --> 00:00:55.037
+Without that call, nothing is kept. A local variable, like n here, disappears when the script ends.
+
+00:00:56.783 --> 00:01:04.034
+Here's the same script in Groovy. It needs no semicolons, uses def for local values, and can drop brackets in many places.
+
+00:01:04.584 --> 00:01:15.092
+Both languages come with the standard distributions. And to read JSON in a script, use Fluxnova's Spin library. S of payload, dot prop amount, gives you the amount.
+
+00:01:16.850 --> 00:01:27.428
+Knowing when not to script matters just as much. Calling another system? Use a worker, which gets retries and an owner. A rule the business changes? Use a decision table.
+
+00:01:27.978 --> 00:01:36.367
+More than about twenty lines? It's a program, so it needs real tests, and a developer. And anything with a password or a key in it? Never.
+
+00:01:38.117 --> 00:01:48.950
+Remember that scripts run inside the engine. A slow or broken script holds up the engine's own work. And a script error rolls back to the last save point, like any other failure.
+
+00:01:49.500 --> 00:02:05.418
+A script that sets a variable already used elsewhere overwrites it, so use clear names, like fee total rather than total. And the default JavaScript engine can reach Java classes, if your platform team allows it. Treat scripts as code that needs review before it goes live.
+
+00:02:07.183 --> 00:02:09.494
+Script tasks, in four lines.
+
+00:02:11.083 --> 00:02:14.381
+Name the language in the format: javascript, or groovy.
+
+00:02:15.283 --> 00:02:18.221
+Save a value with execution dot set variable.
+
+00:02:19.483 --> 00:02:22.630
+If it talks to another system, use a worker instead.
+
+00:02:23.683 --> 00:02:29.146
+And if it's long, or holds a secret, it isn't a script. Next up: the Fluxnova platform.

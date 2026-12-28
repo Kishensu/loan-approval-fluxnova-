@@ -1,0 +1,61 @@
+WEBVTT
+
+00:00:00.450 --> 00:00:15.231
+Back to the twelve thousand dollar request. How closely should someone look at it? That rule changes often, and the people who own it aren't developers. So it lives in a table they can read, not in the diagram. That's DMN: Decision Model and Notation.
+
+00:00:16.983 --> 00:00:25.058
+Five diamonds in a row usually mean a decision is hiding in your process. It's hard to read, and every rule change means redrawing the flow.
+
+00:00:25.608 --> 00:00:37.347
+A DMN table holds the same logic in one place. The process just asks the table, with a business rule task. Risk can review the table, and it can change without anyone touching the diagram.
+
+00:00:39.083 --> 00:00:48.639
+Read each row from left to right. If these inputs match, then this is the output. The inputs are on the left, and the output column is on the right, after the double line.
+
+00:00:49.189 --> 00:00:58.112
+A dash, or a blank cell, means any value. So the first row says: ten thousand or less, any tier, standard review.
+
+00:00:58.662 --> 00:01:10.111
+Now a request arrives: twelve thousand, from a silver client. The engine compares that data with every row. The first row fails on the amount. The second fails on the tier. The third matches.
+
+00:01:10.661 --> 00:01:15.775
+So the answer is senior review. It comes back to the process as data, in a variable.
+
+00:01:17.517 --> 00:01:26.127
+Build a table in five moves. First, write the question: what are we deciding? Then list the possible answers. They become the output column.
+
+00:01:26.677 --> 00:01:34.433
+Third, list the facts you need to decide. They become the input columns. Fourth, write one row for each rule the policy states.
+
+00:01:34.983 --> 00:01:42.792
+And fifth, look for gaps and overlaps. Is there a case no row covers? Could two rows both match? Then test the edges.
+
+00:01:44.550 --> 00:01:52.469
+How do you know a table is right? One test in the middle of each row isn't enough. Five thousand works, but it tells you nothing about the edge.
+
+00:01:53.019 --> 00:02:05.564
+If a rule changes at ten thousand, test nine thousand nine hundred and ninety nine, ten thousand, and ten thousand and one. Most mistakes sit within one step of a limit, like a less-than that should have been less-than-or-equal.
+
+00:02:07.317 --> 00:02:15.728
+In a process, a business rule task asks the table. The answer comes back as data, in a result variable, and a gateway uses it to pick the route.
+
+00:02:16.278 --> 00:02:23.692
+The table knows nothing about the process. So several processes can share the same table, and one change reaches all of them.
+
+00:02:24.242 --> 00:02:37.792
+Decisions can also feed other decisions. A decision requirements diagram shows how tables connect. Here, client risk feeds review level. Ovals are input data, and boxes are decisions. Only the decisions run.
+
+00:02:39.550 --> 00:02:40.130
+To recap.
+
+00:02:43.450 --> 00:02:48.384
+A rule that changes often, and is owned by the business, belongs in a D M N table.
+
+00:02:48.934 --> 00:02:52.313
+Read each row as: if these inputs match, then this output.
+
+00:02:53.134 --> 00:02:56.072
+A dash or a blank cell means any value.
+
+00:02:57.334 --> 00:03:01.590
+And test on either side of every limit. Next up: hit policies.

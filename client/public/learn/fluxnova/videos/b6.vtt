@@ -1,0 +1,64 @@
+WEBVTT
+
+00:00:00.450 --> 00:00:13.367
+Compliance wants identity checks finished within two days, however many steps that takes. One timer on each step won't do it. You need a box around the whole group. That box is a subprocess, and there are five kinds.
+
+00:00:15.117 --> 00:00:22.286
+An embedded subprocess groups steps inside a box. The token enters the box, and starts at its own small start event.
+
+00:00:22.836 --> 00:00:29.989
+Now put one timer on the border of the box. It covers every step inside, however many there are. Two days for the whole group.
+
+00:00:30.539 --> 00:00:38.741
+If the checks aren't done in two days, the timer fires. Everything inside the box is cancelled, and the token leaves through the border, to escalate.
+
+00:00:39.291 --> 00:00:50.200
+Two rules for the inside of the box. It needs one plain start event, and at least one end. And arrows can't cross its border. The box is entered and left only as a whole.
+
+00:00:51.950 --> 00:01:00.867
+Here are all five. Embedded groups steps in the same process. A call activity, with a thick border, runs a separate process that several others share.
+
+00:01:01.417 --> 00:01:09.817
+An event subprocess, with a dotted border, isn't connected by arrows. It starts whenever its event happens, at any time while the process runs.
+
+00:01:10.367 --> 00:01:26.018
+A transaction, with a double border, means all or nothing. If it fails, each finished step is undone by its own undo step, which has to be designed. And in an ad hoc subprocess, with a tilde, a person decides which steps to do, and in what order.
+
+00:01:27.783 --> 00:01:34.999
+Embedded or called? An embedded subprocess lives in the same file, and shares the same data as everything around it.
+
+00:01:35.549 --> 00:01:46.498
+A call activity starts a separate instance of another process, with its own version and its own data. The calling token waits until the called process finishes. Reuse is the reason to call.
+
+00:01:47.048 --> 00:01:58.833
+Data is copied in when the call starts, and copied back when it ends. Nothing is passed unless the call activity lists it. A missing value in a called process usually means nobody listed it.
+
+00:01:59.383 --> 00:02:11.743
+By default, a call activity runs the latest version of the shared process. So a change to that process reaches every caller at once. Your team can fix it to a set version instead. Decide this on purpose.
+
+00:02:13.483 --> 00:02:20.931
+An event subprocess sits inside the process, with no arrows leading into it. Meanwhile, the main flow carries on as normal.
+
+00:02:21.481 --> 00:02:29.365
+It starts whenever its start event happens. Here, that's a message: the client cancels. It doesn't matter which step the request has reached.
+
+00:02:29.915 --> 00:02:40.034
+A solid start event interrupts: the main flow is stopped, and only the cancellation steps run. A dashed start event runs alongside, so the main flow keeps going.
+
+00:02:41.783 --> 00:02:43.711
+To choose a box, ask what you need.
+
+00:02:45.683 --> 00:02:50.060
+To group steps, or put one timer around them: an embedded subprocess.
+
+00:02:50.610 --> 00:02:54.105
+Several processes share the same steps: a call activity.
+
+00:02:54.810 --> 00:02:58.096
+Something might happen at any time: an event subprocess.
+
+00:02:59.010 --> 00:03:01.332
+All or nothing: a transaction.
+
+00:03:03.210 --> 00:03:10.090
+And a person picks which steps, in what order: an ad hoc subprocess. Next up: messages and collaboration.

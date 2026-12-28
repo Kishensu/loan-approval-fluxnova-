@@ -1,0 +1,61 @@
+WEBVTT
+
+00:00:00.450 --> 00:00:12.561
+Risk and Finance both send you a table. Risk wants one answer. Finance wants every fee added up. The tables look alike, but the letter in the corner makes all the difference. It's called the hit policy.
+
+00:00:14.317 --> 00:00:25.010
+There are five hit policies. Unique, the default: at most one row may match, and two matches is an error. Any: several rows may match, as long as they all give the same answer.
+
+00:00:25.560 --> 00:00:29.740
+First: the top matching row wins, so the order of the rows matters.
+
+00:00:30.290 --> 00:00:41.790
+Rule order returns every match, listed in table order. And Collect returns every match, in no set order, or combined into one number: a sum, the lowest, the highest, or a count.
+
+00:00:43.550 --> 00:00:54.006
+Why is Unique the default? Look at these two rows. They overlap by accident. Twelve thousand is more than ten thousand, and more than five thousand, so it matches both.
+
+00:00:54.556 --> 00:00:57.563
+With Unique, that's an error, and the decision fails.
+
+00:00:58.756 --> 00:01:07.766
+That sounds bad, but it's exactly what you want. It fails loudly while you're testing. The other policies would let the overlap through, and give a quiet wrong answer.
+
+00:01:09.517 --> 00:01:18.248
+First is handy for exceptions. Put them at the top. This VIP client's request is small, but the first row matches, so it gets senior review.
+
+00:01:18.798 --> 00:01:25.271
+Put a catch-all row at the bottom, with dashes in every input. It catches everything that no row above matched.
+
+00:01:25.821 --> 00:01:35.028
+The cost is that no row can be read on its own. Move the catch-all to the top by mistake, and every request gets standard review. Order is now part of the logic.
+
+00:01:36.783 --> 00:01:45.410
+Now Finance's table. They want every fee that applies, added up. This transfer is international, and express, so both rows match.
+
+00:01:45.960 --> 00:01:56.015
+Collect with sum adds up every match: forty. Lowest, highest, and count work in the same way. A table that combines its matches like this can have only one output column.
+
+00:01:57.750 --> 00:02:13.140
+Finally, the shape of the answer. In the business rule task, the process has to say what shape of answer it expects, using map decision result. One row with one output is single entry. Several rows with one output is collect entries, and so on.
+
+00:02:13.690 --> 00:02:20.871
+The table and the process have to agree. If the process expects single entry, and two rows match, the step fails.
+
+00:02:21.421 --> 00:02:32.242
+And with Unique, Any, or First, it's possible for no row to match. The process then gets an empty value. Add a last row for everything else, or handle the empty value on purpose.
+
+00:02:33.983 --> 00:02:34.877
+To pick the letter:
+
+00:02:37.883 --> 00:02:40.850
+Exactly one answer? Unique, the default.
+
+00:02:42.083 --> 00:02:46.443
+Exceptions at the top, and a catch-all at the bottom? First, used with care.
+
+00:02:46.993 --> 00:02:49.240
+Every match, in order? Rule order.
+
+00:02:51.193 --> 00:02:56.691
+And to add every match up, collect with sum. Next up: FEEL, the language inside the cells.

@@ -1,0 +1,64 @@
+WEBVTT
+
+00:00:00.450 --> 00:00:11.085
+Move money is one box on the drawing. Behind it sits another system, with its own hours, its own limits, and its own bad days. You don't write the code, but you decide what good looks like.
+
+00:00:12.850 --> 00:00:21.041
+Here's how an external task works. The token arrives at move money, and the engine puts a job on a list, under a topic: move money.
+
+00:00:21.591 --> 00:00:29.690
+A separate program, the worker, keeps asking for jobs on that topic. It takes one, and locks it for a set time, say five minutes.
+
+00:00:30.240 --> 00:00:36.109
+The worker does the job in the other system. Here, it sends the payment, and gets back a payment I D.
+
+00:00:36.659 --> 00:00:45.228
+Then it reports back to the engine. Done, with the payment I D as a result. The engine stores the result as a variable, and moves the token on.
+
+00:00:46.983 --> 00:00:57.224
+The lock prevents double work. While a job is locked, no other worker can take it. If the worker crashes, the lock runs out, and the job becomes free again for another worker.
+
+00:00:57.774 --> 00:01:07.318
+But a lock that's too short lets a second worker start, while the first is still busy. That's how a payment gets sent twice. So the lock time is a decision, not a detail.
+
+00:01:09.083 --> 00:01:15.092
+A worker can give one of three answers. Complete: its results become variables, and the token moves on.
+
+00:01:15.642 --> 00:01:26.115
+Failure: the job is tried again later. With no tries left, there's an incident. With external tasks, the worker itself says how many tries are left, each time it reports a failure.
+
+00:01:26.665 --> 00:01:33.097
+And BPMN error: the route you drew for that error code is followed, like asking the client for a new account.
+
+00:01:34.850 --> 00:01:44.638
+A service task can also run as Java code, inside the engine itself. That's simple and fast. But if the other system is slow, it holds up the engine's own work.
+
+00:01:45.188 --> 00:01:51.220
+External tasks keep the two apart. A slow system slows down only the worker, not the engine.
+
+00:01:52.983 --> 00:02:02.197
+For each system step, agree on six things, and write them in one table. The topic. The inputs the worker needs. And the outputs it gives back.
+
+00:02:02.747 --> 00:02:11.368
+Then the business errors it can report, the retry plan, and the owner who answers the phone when it breaks. One table per step saves weeks of questions.
+
+00:02:13.117 --> 00:02:25.268
+Two quiet risks. If a worker is switched off, jobs just wait. No incident is raised, because nothing has failed. So put an alert on the age of the oldest job, or a timer on the step.
+
+00:02:25.818 --> 00:02:33.748
+And secrets stay out of the model. Passwords and keys never go in a B P M N file. The worker gets them from a secure store.
+
+00:02:35.483 --> 00:02:36.586
+Connecting systems.
+
+00:02:39.383 --> 00:02:42.274
+A worker does the work, fetching jobs by topic.
+
+00:02:43.583 --> 00:02:47.217
+If it crashes, the lock runs out, and the job is free again.
+
+00:02:47.783 --> 00:02:51.475
+It can answer complete, failure, or BPMN error.
+
+00:02:52.025 --> 00:02:59.253
+And before anyone builds, write a six-part contract for every step. Next up: the capstones, where you put it all together.

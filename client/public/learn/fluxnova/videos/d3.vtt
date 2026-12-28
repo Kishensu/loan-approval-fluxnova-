@@ -1,0 +1,58 @@
+WEBVTT
+
+00:00:00.450 --> 00:00:12.363
+The table is nearly right. But one cell says ten thousand, with a comma, and every large request now goes the wrong way. FEEL, the Friendly Enough Expression Language, really is friendly. But it's exact.
+
+00:00:14.117 --> 00:00:26.819
+Each input cell in a table is a small test on the data, written in FEEL. Greater than fifty thousand means more than fifty thousand. Square brackets with two dots mean a range: one to ten, including both ends.
+
+00:00:27.369 --> 00:00:34.143
+Round and square brackets can be mixed. This one means above ten thousand, up to and including fifty thousand.
+
+00:00:34.693 --> 00:00:42.397
+Two text values, separated by a comma, mean either one. And not, with brackets, means anything except that value.
+
+00:00:44.150 --> 00:00:52.881
+Three kinds of value. Numbers have no quotes, and no thousands comma. Ten thousand is written as one, zero, zero, zero, zero.
+
+00:00:53.431 --> 00:01:00.926
+Text always has double quotes, and capital letters count. Gold with a capital G, and gold in lower case, are different values.
+
+00:01:01.476 --> 00:01:03.972
+And true and false have no quotes at all.
+
+00:01:06.883 --> 00:01:18.407
+The brackets decide what happens at the edges. A square bracket includes the end. A round bracket leaves it out. So this range means more than ten thousand, up to and including fifty thousand.
+
+00:01:18.957 --> 00:01:30.551
+Test it at the edges. Exactly ten thousand fails, because the round bracket leaves it out. Ten thousand and one passes. Fifty thousand passes, and fifty thousand and one fails.
+
+00:01:32.317 --> 00:01:38.952
+In a cell, a comma between two tests means or. B C, comma, O N matches either province.
+
+00:01:39.502 --> 00:01:45.296
+Less than zero, comma, greater than one hundred, matches anything outside zero to one hundred.
+
+00:01:45.846 --> 00:01:54.478
+And that's why ten thousand, written with a comma, goes wrong. FEEL reads it as greater than ten, or zero. Never write a thousands comma in a cell.
+
+00:01:56.217 --> 00:02:04.251
+Dates need a function. Write date and time, with the date in brackets and quotes, not just the text. Less than that means before that moment.
+
+00:02:04.801 --> 00:02:17.417
+And types have to match. If a column holds numbers, and the process sends the text twelve thousand in quotes, the engine tries to convert it. If it can't, the decision fails. Settle the type in the form, not in the table.
+
+00:02:19.183 --> 00:02:20.658
+FEEL, exactly.
+
+00:02:23.083 --> 00:02:25.254
+Numbers have no quotes and no commas.
+
+00:02:27.283 --> 00:02:29.954
+Text has double quotes, and exact capitals.
+
+00:02:31.483 --> 00:02:35.507
+A square bracket includes the end. A round bracket leaves it out.
+
+00:02:36.057 --> 00:02:41.038
+And a comma means or. That's D M N done. Next up: which language goes where.

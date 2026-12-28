@@ -1,0 +1,67 @@
+WEBVTT
+
+00:00:00.450 --> 00:00:13.593
+Your model needs five small rules: when to review, who gets the task, when it's due, how long to wait, and what to pass to the next step. All five are JUEL expressions. They're short, but one wrong quote can stop a deployment.
+
+00:00:15.350 --> 00:00:24.964
+JUEL always lives inside a dollar sign and curly brackets. Inside, you name the process variables, and compare them. Amount greater than ten thousand.
+
+00:00:25.514 --> 00:00:29.641
+Text goes in quotes, single or double. Tier equals Gold.
+
+00:00:30.191 --> 00:00:33.361
+Numbers, and true or false, have no quotes.
+
+00:00:35.583 --> 00:00:45.285
+Each comparison has a symbol form, and a word form. Double equals, or e q. Not equals, or n e. Less than, or l t, and so on.
+
+00:00:45.835 --> 00:00:55.222
+And, or, and not combine tests. The word forms are handy, because the less-than sign and the ampersand need escaping in the XML file.
+
+00:00:55.772 --> 00:01:03.789
+Empty checks for null, blank text, or an empty list. And the question mark and colon mean: if a, then b, otherwise c.
+
+00:01:05.550 --> 00:01:10.363
+Where do you write JUEL? First, conditions on arrows, and on conditional events.
+
+00:01:10.913 --> 00:01:18.512
+Second, who gets a user task: the assignee, and candidate users or groups. Initiator means whoever started the process.
+
+00:01:19.062 --> 00:01:25.976
+Third, due dates and timer values. A timer can read a variable that holds a duration, like P three D.
+
+00:01:26.526 --> 00:01:35.994
+And fourth, input and output mappings, which pass values in and out of a step. Service task expressions use JUEL too, but those are mostly for developers.
+
+00:01:37.750 --> 00:01:52.652
+A few helpers are always available. Execution is the running instance, so execution dot process business key gives you the business key. Task is the user task, inside task listeners. And authenticated user I D is whoever is signed in.
+
+00:01:53.202 --> 00:01:59.083
+Date time gives you now, with methods like plus days two. And current user gives you the current user's I D.
+
+00:02:00.817 --> 00:02:14.970
+Four traps. First, Fluxnova's JUEL can't build lists, can't assign with an equals sign, can't join text with plus equals, and can't call static Java functions. If you need those, it's a script, or a worker.
+
+00:02:15.520 --> 00:02:29.018
+Second, if a condition names a variable that doesn't exist, the engine raises an error at that gateway. Null isn't false. A checkbox left blank may not set the variable at all. So give it a default, or test for null.
+
+00:02:29.568 --> 00:02:36.041
+Third, date time returns a Joda Time date. Add dot to date, when a field expects a plain date, like a due date.
+
+00:02:36.591 --> 00:02:46.123
+And fourth, keep expressions short. If a condition needs more than two operators, it's probably a rule in disguise. Move it into a decision table, and test it there.
+
+00:02:47.883 --> 00:02:49.149
+JUEL, safely.
+
+00:02:51.783 --> 00:02:54.872
+It lives inside a dollar sign and curly brackets.
+
+00:02:55.983 --> 00:02:57.365
+Text goes in quotes.
+
+00:03:00.183 --> 00:03:04.340
+If a variable might be unset, give it a default, or test for null.
+
+00:03:04.890 --> 00:03:10.573
+And if an expression is getting long, move it into a decision table. Next up: FEEL, in depth.

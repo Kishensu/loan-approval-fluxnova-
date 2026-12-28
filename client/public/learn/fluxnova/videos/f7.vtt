@@ -1,0 +1,64 @@
+WEBVTT
+
+00:00:00.450 --> 00:00:16.154
+Birchline's first live process failed on day one. The diagram was perfect. But the send task had no implementation, the reply used a different message name, and the worker threw an error code nobody had drawn. Each fault sat in a field of the properties panel.
+
+00:00:17.917 --> 00:00:23.240
+Every shape has three layers. The picture is the diagram that people read, and approve.
+
+00:00:23.790 --> 00:00:30.228
+The settings live in the properties panel. They're saved as X M L, inside the same B P M N file.
+
+00:00:30.778 --> 00:00:42.360
+And the code is whatever actually does the work: a worker, a Java class, a script, or another system calling the engine. An associate who can read all three can review a model properly.
+
+00:00:44.117 --> 00:00:52.923
+Take one send task. In the properties panel, the analyst and developer set the implementation to external, with a topic name: notify client.
+
+00:00:53.473 --> 00:01:00.770
+In the file, those same settings are saved as X M L. The Modeler still writes them with a camunda prefix, which is expected.
+
+00:01:01.320 --> 00:01:10.447
+And in the code, a worker subscribes to that topic. It collects the job, sends the email, and tells the engine the task is complete. Three layers, one step.
+
+00:01:12.183 --> 00:01:21.953
+Some fields only work if another file, or another program, uses exactly the same text. The topic in the model must match the topic the worker subscribes to.
+
+00:01:22.503 --> 00:01:38.450
+One wrong capital letter, and nothing happens: the job just waits. So treat these names as contracts, and write them down: topic names, message names, error codes, decision I Ds, called process I Ds, form I Ds, and variable names.
+
+00:01:40.217 --> 00:01:53.169
+Workers, portals, and other systems talk to Fluxnova through its REST A P I, at slash engine rest. You won't write these calls, but recognise the common ones. One starts a request. Another delivers a message.
+
+00:01:53.719 --> 00:01:59.959
+A worker fetches and locks jobs, and then reports each one complete. And a portal can complete a user task.
+
+00:02:01.717 --> 00:02:14.663
+Over REST, every variable is sent with its type. Twelve thousand, as a long, which is a whole number. Common types are string, boolean, long, integer, double, date, and Json.
+
+00:02:15.213 --> 00:02:24.356
+Send twelve thousand as a string instead, and a decision table expecting a number won't match it. A wrong type is one of the commonest causes of a failed decision.
+
+00:02:26.117 --> 00:02:34.865
+So who fills in what? Analysts own the names, assignments, forms, timers, conditions, and the business meaning of each error code.
+
+00:02:35.415 --> 00:02:40.442
+Developers own the implementations, topics, save points, and retry plans.
+
+00:02:40.992 --> 00:02:52.661
+And both must agree on every contract name, before anyone builds. Remember too: a throwing message event needs an implementation, just like a send task. Only a throwing signal needs none.
+
+00:02:54.417 --> 00:02:55.647
+Behind every shape.
+
+00:02:58.317 --> 00:03:01.788
+There are three layers: the picture, the settings, and the code.
+
+00:03:02.517 --> 00:03:06.145
+A name used in two places is a contract. Write it down.
+
+00:03:06.717 --> 00:03:10.548
+A send task needs an implementation, just like a service task.
+
+00:03:11.098 --> 00:03:16.317
+And a variable over REST is always sent with its type. Next up: how the engine runs.

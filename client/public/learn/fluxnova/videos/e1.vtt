@@ -1,0 +1,49 @@
+WEBVTT
+
+00:00:00.450 --> 00:00:13.889
+Three small pieces of logic sit in one model: a condition on an arrow, a cell in a decision table, and a script that tidies a client's name. Each is written in a different language, and mixing them up is the most common error in a first deployment.
+
+00:00:15.650 --> 00:00:24.375
+Start with the decision table. Every part of a Fluxnova table uses FEEL by default: the cells, and the input expression at the top of each column.
+
+00:00:24.925 --> 00:00:32.826
+Conditions on arrows use JUEL, the Java Unified Expression Language. It's always written inside a dollar sign and curly brackets.
+
+00:00:33.376 --> 00:00:48.035
+Script tasks use a real scripting language. The standard Fluxnova distributions include JavaScript and Groovy. The script format on the task must name the language. Python and Ruby only work if your platform team adds them.
+
+00:00:48.585 --> 00:00:56.451
+And the small settings on a task, like the assignee, a due date, or a timer value, use JUEL too. Here, two days from now.
+
+00:00:58.217 --> 00:01:03.953
+Here's the short answer to keep. Decision tables: FEEL. Conditions on arrows: JUEL.
+
+00:01:04.503 --> 00:01:10.593
+Assignees, due dates, and timers: JUEL. Script tasks: JavaScript, or Groovy.
+
+00:01:12.350 --> 00:01:24.936
+In BPMN, JUEL is the default. But Fluxnova can also evaluate FEEL in conditions and variable mappings, if the language is set to feel. That isn't supported on WildFly or JBoss servers.
+
+00:01:25.486 --> 00:01:38.118
+So pick one style per project, and write it down. And test every condition with real values in a practice engine, because a FEEL range pasted into a JUEL condition fails quietly. It just doesn't mean what you think.
+
+00:01:39.883 --> 00:01:50.217
+When in doubt, pick the lightest tool. A rule that people argue about belongs in a decision table. A simple yes or no, from data you already have, is an expression.
+
+00:01:50.767 --> 00:01:59.556
+Reshaping data inside the process is a short script. And anything that talks to another system is a worker, behind a service task. Never a script.
+
+00:02:01.317 --> 00:02:02.292
+Which language?
+
+00:02:05.217 --> 00:02:07.028
+In a decision table: FEEL.
+
+00:02:09.417 --> 00:02:15.129
+On an arrow, an assignee, or a timer: JUEL, inside dollar and curly brackets.
+
+00:02:15.679 --> 00:02:18.245
+In a script task: JavaScript or Groovy.
+
+00:02:19.879 --> 00:02:25.376
+And talking to another system: a worker, not a script. Next up: JUEL, in depth.

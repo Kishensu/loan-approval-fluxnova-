@@ -1,0 +1,58 @@
+WEBVTT
+
+00:00:00.450 --> 00:00:14.476
+The FEEL lesson taught you to fill in table cells. Experts need more: totals, dates, text checks, and answers that are worked out, not just looked up. Fluxnova runs FEEL with the FEEL Scala engine, so the whole language is open to you.
+
+00:00:16.217 --> 00:00:27.474
+FEEL comes in two kinds. A unary test only appears in input cells. It compares the column's value with something, so it has no left-hand side. Greater than fifty thousand.
+
+00:00:28.024 --> 00:00:39.559
+An expression works out a value from scratch, like amount times zero point zero one. Expressions go everywhere else: input expressions, output cells, literal decisions, and FEEL conditions.
+
+00:00:41.317 --> 00:00:51.929
+An output cell doesn't have to be a fixed value. Here, a large amount gets a fee of amount times zero point two five percent. Forty thousand gives a fee of one hundred.
+
+00:00:52.479 --> 00:00:59.625
+An output cell can build text too: review by, plus the team's name. Formulas like these keep tables short.
+
+00:01:01.383 --> 00:01:11.903
+FEEL has a large library of functions. For text: string length, upper case, contains, and starts with. Contains note, urgent, gives true or false.
+
+00:01:12.453 --> 00:01:23.727
+For numbers and lists: round half up, sum, count, and max. And for dates: date, today, now, and duration. Duration P three D is three days.
+
+00:01:25.483 --> 00:01:31.120
+Three words let an expression decide. If, then, else chooses between two values.
+
+00:01:31.670 --> 00:01:36.825
+Some, in, satisfies, is true if at least one item in a list passes the test.
+
+00:01:37.375 --> 00:01:41.764
+And every, in, satisfies, is true only if all of them pass.
+
+00:01:43.517 --> 00:01:53.642
+FEEL has three answers: true, false, and null. Comparing anything with a missing value gives null. Is null more than ten thousand? Null. So no row matches.
+
+00:01:54.192 --> 00:01:59.411
+Give missing data somewhere to go. Add a row with null in the cell, or a last catch-all row.
+
+00:02:01.150 --> 00:02:14.166
+A context is a small record, written in curly brackets, with named fields. You read a field with dots: client dot address dot city. Complex nested values in BPMN mappings need the Spin plugin.
+
+00:02:14.716 --> 00:02:30.378
+Test the types, not just the values. If a form sends twelve thousand as text, it won't match greater than ten thousand. And when FEEL is used in BPMN, there's no dollar and curly brackets, and it can't call Java code, or use helpers like execution.
+
+00:02:32.117 --> 00:02:33.266
+FEEL, in depth.
+
+00:02:36.017 --> 00:02:38.350
+In an input cell, write a unary test.
+
+00:02:40.217 --> 00:02:44.106
+In an output cell, or a literal decision, write an expression.
+
+00:02:44.656 --> 00:02:49.045
+If data might be missing, remember null matches no row, so give it a home.
+
+00:02:49.595 --> 00:02:56.126
+And FEEL in BPMN has no dollar brackets, and no Java helpers. Next up: script tasks.

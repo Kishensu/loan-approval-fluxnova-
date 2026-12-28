@@ -1,0 +1,58 @@
+WEBVTT
+
+00:00:00.450 --> 00:00:13.082
+A single line of boxes hides something important: who does the work. One request can pass through four teams before lunch. Pools and lanes put the people back in the picture, and show exactly where work changes hands.
+
+00:00:14.817 --> 00:00:23.287
+A pool is one participant, like Birchline. The lanes inside it are its teams or roles: client service, operations, and risk.
+
+00:00:23.837 --> 00:00:34.159
+Now follow the token. Every time an arrow crosses into another lane, the work changes hands. Each crossing is a queue waiting to form, so count them before you automate anything.
+
+00:00:34.709 --> 00:00:42.604
+The client is a separate pool. Between pools, arrows are dashed. They're messages, because you can't control what happens on the other side.
+
+00:00:43.154 --> 00:00:50.028
+Notice the client's pool is empty. That's a closed pool. You exchange messages with it, but you don't guess at its steps.
+
+00:00:51.783 --> 00:00:57.752
+Pool or lane? Ask whether you control the steps. If you do, it's a lane inside your own pool.
+
+00:00:58.302 --> 00:01:05.796
+If you don't, it's a separate pool. A client, another bank, and a regulator are always separate pools, and usually closed ones.
+
+00:01:06.346 --> 00:01:15.507
+One more thing to know. Each pool that contains steps is deployed as its own process. Two detailed pools in one file give you two process definitions.
+
+00:01:17.250 --> 00:01:24.089
+Here's a trap. In Fluxnova, a lane is only a label for people reading the diagram. The engine ignores it.
+
+00:01:24.639 --> 00:01:32.517
+So a user task sitting in the risk lane, with no assignment, reaches nobody. The token waits, and no one ever sees the task.
+
+00:01:33.067 --> 00:01:42.709
+The user task itself must name the person or the group, using assignee or candidate groups in the properties panel. Now the risk team sees it in their task list.
+
+00:01:44.450 --> 00:01:53.054
+There are two levels of model. A strategic model fits on one page. It shows who does what, and the usual path, with no error handling.
+
+00:01:53.604 --> 00:02:00.216
+An operational model is what the engine actually runs. It shows every route, every timer, and every rule.
+
+00:02:00.766 --> 00:02:06.252
+Don't mix the two. A director doesn't need your retry rules, and the engine can't run a summary.
+
+00:02:08.017 --> 00:02:10.083
+To recap, ask four questions.
+
+00:02:11.917 --> 00:02:15.290
+Do we control the steps? Then it's a lane inside our pool.
+
+00:02:16.117 --> 00:02:20.244
+Is it an outside party? Then it's a separate pool, usually closed.
+
+00:02:20.794 --> 00:02:24.017
+Crossing between pools? Use dashed message flows.
+
+00:02:24.994 --> 00:02:31.636
+And who receives a user task? Whoever its assignment names, not its lane. Next up: subprocesses.

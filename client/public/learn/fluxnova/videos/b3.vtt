@@ -1,0 +1,79 @@
+WEBVTT
+
+00:00:00.450 --> 00:00:16.374
+A diamond in a process is a gateway. It decides where the token goes next: down one path, down several, or wherever the first event happens. Picking the wrong diamond is the most common reason a good-looking diagram misbehaves. Let's follow the token through each one.
+
+00:00:18.117 --> 00:00:25.135
+The exclusive gateway, marked with an X, sends the token down exactly one path. Think of it as a question with one answer.
+
+00:00:25.685 --> 00:00:34.422
+Each arrow leaving it carries a condition, written in JUEL, like amount greater than ten thousand. The engine checks them, and takes the arrow that is true.
+
+00:00:34.972 --> 00:00:46.188
+If no condition is true, the engine raises an error, and the request gets stuck. So mark one arrow as the default flow. It has a small slash near the diamond, and catches everything else.
+
+00:00:46.738 --> 00:00:56.793
+One more trap. If two conditions are both true, the engine takes the first one in the file, and you can't see that order in the picture. So write conditions that can't overlap.
+
+00:00:58.550 --> 00:01:07.275
+The parallel gateway, marked with a plus, splits the token into copies, and sends one down every path at the same time. No conditions are checked.
+
+00:01:07.825 --> 00:01:15.540
+Further on, a parallel join collects them. It waits until a token has arrived on every incoming arrow, and then sends a single token on.
+
+00:01:16.090 --> 00:01:25.013
+Conditions on a parallel gateway are simply ignored, so every path always runs. If some paths are optional, you want the inclusive gateway instead.
+
+00:01:25.563 --> 00:01:34.788
+The golden rule: join with the same kind of diamond that you split with. An exclusive split feeding a parallel join waits forever, for tokens that were never sent.
+
+00:01:36.550 --> 00:01:43.545
+The inclusive gateway, marked with a circle, takes every path whose condition is true. One, two, or all of them.
+
+00:01:44.095 --> 00:01:54.661
+This request is for twenty-five thousand Canadian dollars. The tax form condition is true, the currency check is false, and the advisor is always told. So two tokens go out.
+
+00:01:55.211 --> 00:02:00.825
+The inclusive join is clever. It waits only for the tokens that were actually sent, and then moves on.
+
+00:02:01.375 --> 00:02:09.392
+Like the exclusive gateway, if no condition is true, the engine raises an error. So give the inclusive gateway a default flow as well.
+
+00:02:11.150 --> 00:02:19.550
+The event-based gateway, with a pentagon inside a double circle, doesn't look at data at all. The token waits here, for whichever event happens first.
+
+00:02:20.100 --> 00:02:26.120
+Here, the client's signature message is racing a five-day timer. Both are listening at the same time.
+
+00:02:26.670 --> 00:02:32.551
+The signature arrives on day three. The token takes that path, and the timer is cancelled automatically.
+
+00:02:33.101 --> 00:02:43.916
+In Fluxnova, follow an event-based gateway only with catching events: message, timer, signal, or conditional. A receive task straight after it isn't supported.
+
+00:02:45.650 --> 00:02:53.029
+Some diamonds on the BPMN poster won't run in Fluxnova. The complex gateway, with an asterisk, is draw only.
+
+00:02:53.579 --> 00:03:01.282
+And an event-based gateway used to start a process isn't supported either. Use a message or timer start event instead.
+
+00:03:01.832 --> 00:03:12.363
+Watch out for two plain arrows leaving a task. In BPMN, both of them run, as if there were a hidden parallel split. Draw a diamond, so readers don't have to guess.
+
+00:03:12.913 --> 00:03:23.171
+Finally, Fluxnova's parallel join only counts tokens. It moves on when the number waiting equals the number of incoming arrows, so a loop back into a join needs care.
+
+00:03:24.917 --> 00:03:27.494
+To choose a diamond, ask what decides the route.
+
+00:03:28.817 --> 00:03:34.442
+Exactly one path, decided by the data? Use an exclusive gateway, with a default flow.
+
+00:03:34.992 --> 00:03:40.025
+Every path, every time? Use a parallel gateway, and join with a parallel gateway.
+
+00:03:40.575 --> 00:03:46.456
+Some of the paths, decided by the data? Use an inclusive gateway, and join with an inclusive one.
+
+00:03:47.006 --> 00:03:55.343
+Whichever event happens first? Use an event-based gateway, followed by catching events. Now, try it yourself in the Gateways lesson.

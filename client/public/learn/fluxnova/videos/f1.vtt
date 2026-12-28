@@ -1,0 +1,61 @@
+WEBVTT
+
+00:00:00.450 --> 00:00:18.238
+Monday, nine a.m. A client of Birchline Wealth, a made-up firm, asks to withdraw twelve thousand dollars. Last year, that request lived in three inboxes and a spreadsheet. Today, Fluxnova carries it. On every diagram in this course, that request is the yellow token.
+
+00:00:19.983 --> 00:00:28.332
+Fluxnova runs a process from start to finish. First, it hands tasks to people. An associate sees the review in their task list.
+
+00:00:28.882 --> 00:00:37.601
+Then it calls systems. Your existing systems stay. Fluxnova just tells each one when it's their turn, like checking the balance in core banking.
+
+00:00:38.151 --> 00:00:46.401
+It waits for replies, like the client's signature, for as long as it takes. And it records what happened, at every step, so you can prove it later.
+
+00:00:48.150 --> 00:00:54.960
+Analysts draw the process in BPMN, and the business rules in DMN. Both are open standards.
+
+00:00:55.510 --> 00:01:03.916
+Then the engine runs those same files. Nobody retypes them into code. So the diagram you approve is the process the client actually gets.
+
+00:01:05.650 --> 00:01:16.395
+You'll still see the word Camunda. That's because Fluxnova began as a copy, or fork, of Camunda 7, whose free edition reached end of life in October 2025.
+
+00:01:16.945 --> 00:01:30.988
+Fluxnova is now open source, under the Apache 2.0 licence, and hosted by FINOS, the Fintech Open Source Foundation. Its contributors include Fidelity, NatWest, Deutsche Bank, Capital One, and B M O.
+
+00:01:31.538 --> 00:01:37.071
+Older names still appear inside files and articles. That's expected, not a mistake.
+
+00:01:38.817 --> 00:01:50.038
+There's one engine, with several front doors. The Modeler is a desktop app for drawing processes, decision tables, and forms. Tasklist is where people claim, work on, and complete their tasks.
+
+00:01:50.588 --> 00:02:01.548
+Control Center is where operations watch running work, spot bottlenecks, and fix what's stuck. Cockpit is the original monitoring app, titled Fluxnova Monitoring in version three.
+
+00:02:02.098 --> 00:02:06.150
+And Admin is where administrators manage users, groups, and permissions.
+
+00:02:07.883 --> 00:02:18.705
+Know what it isn't. Fluxnova isn't a database for client records, a reporting suite, or a chat tool. It keeps the state of each request, and calls other systems for the rest.
+
+00:02:19.255 --> 00:02:30.197
+It helps most with work that crosses teams or systems, takes days, has rules that change, and must be proven to an auditor. A single quick step inside one system rarely needs it.
+
+00:02:30.747 --> 00:02:39.618
+And open source still needs an owner. There's no licence fee, but someone must host it, patch it, and support it. Ask who does that before you promise dates.
+
+00:02:41.383 --> 00:02:43.241
+Fluxnova, in one minute.
+
+00:02:45.283 --> 00:02:49.475
+It runs the process: handing work to people, calling systems, and waiting.
+
+00:02:50.025 --> 00:02:54.355
+What runs is exactly the B P M N and D M N you approved.
+
+00:02:54.905 --> 00:02:56.879
+People do their work in the task list.
+
+00:02:59.105 --> 00:03:04.034
+And operations watch it in Control Center and Cockpit. Next up: the Modeler.

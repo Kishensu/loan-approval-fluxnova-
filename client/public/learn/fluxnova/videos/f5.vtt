@@ -1,0 +1,55 @@
+WEBVTT
+
+00:00:00.450 --> 00:00:12.183
+The payment system is back, but request W R ten forty two still shows red. Today, you're covering the operations desk. The rule is simple: first, do no harm. Then get the work moving.
+
+00:00:13.917 --> 00:00:24.343
+Control Center's dashboard shows open incidents and active requests, with the biggest groups first. Withdrawal requests have three incidents. Open the list, then the request.
+
+00:00:24.893 --> 00:00:34.826
+The detail view shows one request: its facts, the diagram, and tabs of data below. The red marker on the diagram shows exactly where it stopped: at move money.
+
+00:00:35.376 --> 00:00:46.998
+Read the incidents tab for the error: the payment gateway refused the connection, and there are no retries left. Then check the variables tab for the data. Now you can choose the smallest fix that solves the cause.
+
+00:00:48.750 --> 00:00:59.920
+To find a bottleneck, turn on the heatmap for a process. It colours each step by how many requests passed through it, or by how long they spent there. Move money is clearly where requests pile up.
+
+00:01:00.470 --> 00:01:06.838
+Choose the time window that matches your question. Last week's outage, and last quarter's trend, need different windows.
+
+00:01:08.583 --> 00:01:18.662
+Match the repair to the cause. If a system was down and is back, set the retry count, and the job runs again. If the data is wrong, correct the variable, then retry.
+
+00:01:19.212 --> 00:01:29.516
+If the model itself is wrong, suspend it, fix it, deploy the fix, then migrate the requests. If the request should never have existed, terminate it, and record the reason.
+
+00:01:30.066 --> 00:01:33.793
+And only when nothing else is left, move the token, with approval.
+
+00:01:35.550 --> 00:01:53.861
+Some tools need care. Suspend is a pause button. Suspending a process stops new requests. Suspending one request freezes it. Activate undoes both. Moving tokens is surgery. It can skip checks the process was built to enforce, so write down why, and practise outside production first.
+
+00:01:54.411 --> 00:02:08.402
+When you retry or migrate many requests, the engine runs a batch in the background. Check the batches page afterwards, because some may have failed. And a token can only migrate to a matching step, so try one request before you move a hundred.
+
+00:02:10.150 --> 00:02:19.752
+One last tool. You can test a decision without running a process. Open the decision in Control Center, choose evaluate, and type the inputs as Json.
+
+00:02:20.302 --> 00:02:26.195
+Control Center shows the result straight away. Use it to settle an argument about what the table really says.
+
+00:02:27.950 --> 00:02:29.506
+On the operations desk.
+
+00:02:31.850 --> 00:02:35.519
+To see where a request stopped, open it and read the diagram.
+
+00:02:36.069 --> 00:02:38.588
+If a system was down, set the retry count.
+
+00:02:40.269 --> 00:02:43.659
+If the data is wrong, correct the variable, then retry.
+
+00:02:44.469 --> 00:02:49.363
+And moving a token is the last resort, with approval. Next up: connecting systems.
